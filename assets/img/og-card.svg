@@ -19,9 +19,14 @@
   <rect width="1200" height="630" fill="url(#grid)"/>
 
   <g transform="translate(80 70)">
-    <rect width="64" height="64" rx="16" fill="url(#teal)"/>
-    <path d="M23 48V16h10.5c8 0 12.5 4.2 12.5 10.5S41.5 37 33.5 37H23"
-          fill="none" stroke="#06201d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M12 4H52L60 12V52L52 60H12L4 52V12Z" fill="url(#teal)"/>
+    <g fill="#06201d">
+      <rect x="20" y="16" width="7" height="32"/>
+      <rect x="27" y="16" width="18" height="6"/>
+      <rect x="39" y="16" width="6" height="18"/>
+      <rect x="27" y="28" width="18" height="6"/>
+    </g>
+    <rect x="39" y="36" width="6" height="8" fill="#99f6e4"/>
   </g>
   <text x="164" y="112" font-family="Instrument Sans, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" letter-spacing="5" fill="#99f6e4">PETTENUCI CONSULTING</text>
 
