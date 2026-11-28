@@ -30,6 +30,11 @@ Before reporting a task done:
 - Preserve the existing Liquid whitespace-control style (`{%- ... -%}`) in layouts and includes.
 - Validate YAML front matter; defaults in `_config.yml` affect many pages at once.
 
+## Commits
+
+- Use [Conventional Commits](https://www.conventionalcommits.org/) as the default pattern: `<type>(optional scope): <imperative summary>`, with a blank line and a short body when extra context is needed.
+- Use `feat`, `fix`, `docs`, `chore`, `build`, `ci`, `refactor`, `test` as appropriate; keep the subject lowercase and under ~72 characters.
+
 ## Content and voice
 
 - `_posts/YYYY-MM-DD-slug.md` front matter: `layout: post`, `title`, `date`, `categories`, `tags`. The filename date should match the `date` field.
