@@ -1,12 +1,12 @@
 - title: Home
   url: /
-- title: Thinking
-  url: /thinking/
-- title: Work
-  url: /work/
-- title: Experience
-  url: /experience/
+- title: Practices
+  url: /services/
+- title: Case studies
+  url: /case-studies/
+- title: Insights
+  url: /insights/
 - title: About
   url: /about/
-- title: Let's Talk
-  url: /lets-talk/
+- title: Contact
+  url: /contact/

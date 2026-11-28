@@ -1,0 +1,13 @@
+steps:
+  - label: Scenario
+    title: Start with the situation
+    description: We map the symptom, the constraints and the outcome you need before proposing work.
+  - label: Scope
+    title: Agree the scope
+    description: Deliverables, boundaries and SLAs are defined up front, with no assumed 24×7 coverage.
+  - label: Delivery
+    title: Deliver in small steps
+    description: Short feedback loops keep changes visible, reversible and safe for the teams involved.
+  - label: Handover
+    title: Leave capability behind
+    description: Documentation, enablement and metrics make the result sustainable after we step back.
