@@ -4,6 +4,8 @@ title:  "SRE – Curious Like Children"
 date:   2025-06-09 22:00:00 +0000
 categories: sre
 tags: process
+author: Henrique Pettenuci
+service: sre-reliability
 ---
 
 # SRE – Curious Like Children

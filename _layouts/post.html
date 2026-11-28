@@ -32,5 +32,16 @@ layout: default
     {%- include disqus_comments.html -%}
   {%- endif -%}
 
+  <footer class="post-company-footer">
+    <p>Published by <strong>Pettenuci Consulting</strong> — practical notes from platform, reliability, delivery and cost work.</p>
+    {%- if page.service -%}
+      {%- assign post_service = site.services | where: "slug", page.service | first -%}
+      <p class="post-service">Part of our <a href="{{ '/services/' | relative_url }}{{ page.service }}/">{{ post_service.name | default: post.service }}</a> practice.</p>
+    {%- endif -%}
+    <p><a href="{{ '/insights/' | relative_url }}">More insights →</a></p>
+  </footer>
+
   <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
 </article>
+
+{% include cta.html %}

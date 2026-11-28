@@ -1,0 +1,84 @@
+---
+layout: default
+---
+<article class="case-study-page">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ '/' | relative_url }}">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="{{ '/case-studies/' | relative_url }}">Case studies</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ page.name }}</span>
+  </nav>
+
+  <header class="case-study-page-header">
+    <span class="section-label">Case study</span>
+    <h1>{{ page.name }}</h1>
+    <p class="case-study-summary">{{ page.description }}</p>
+    <p class="case-study-role"><strong>Role:</strong> {{ page.role }}</p>
+
+    {%- if page.technologies and page.technologies.size > 0 -%}
+      <ul class="chip-list">
+        {%- for tech in page.technologies -%}
+          <li class="chip">{{ tech | escape }}</li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </header>
+
+  <div class="case-study-body">
+    <section class="case-study-section">
+      <h2>Context</h2>
+      <p>{{ page.client_context }}</p>
+    </section>
+
+    <section class="case-study-section">
+      <h2>Challenge</h2>
+      <p>{{ page.challenge }}</p>
+    </section>
+
+    <section class="case-study-section">
+      <h2>Approach</h2>
+      <p>{{ page.approach }}</p>
+    </section>
+
+    <section class="case-study-section">
+      <h2>Outcome</h2>
+      <p>{{ page.outcome }}</p>
+    </section>
+
+    {%- if page.metrics and page.metrics.size > 0 -%}
+      <section class="case-study-section">
+        <h2>Results</h2>
+        <ul class="chip-list">
+          {%- for metric in page.metrics -%}
+            <li class="chip chip-brand">{{ metric | escape }}</li>
+          {%- endfor -%}
+        </ul>
+      </section>
+    {%- endif -%}
+
+    {%- if content and content != "" -%}
+      <div class="case-study-extra">{{ content }}</div>
+    {%- endif -%}
+  </div>
+
+  {%- if page.services and page.services.size > 0 -%}
+    <section class="case-study-section case-study-related" aria-labelledby="related-practices">
+      <h2 id="related-practices">Related practices</h2>
+      <ul class="related-list">
+        {%- for slug in page.services -%}
+          {%- assign related_service = site.services | where: "slug", slug | first -%}
+          <li>
+            <a href="{{ '/services/' | relative_url }}{{ slug }}/">{{ related_service.name | default: slug }} →</a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </section>
+  {%- endif -%}
+
+</article>
+
+<p class="org-disclaimer case-study-disclaimer">{{ site.data.organizations.disclaimer | escape }}</p>
+
+{% include cta.html %}

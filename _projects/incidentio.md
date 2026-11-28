@@ -1,6 +1,17 @@
 ---
+layout: case-study
 name: Incident Management tool (Incident IO) Implementation
-description: Implemented a new incident management tool, integrating it with existing infrastructure components to streamline incident response and reduce costs.
+description: Consolidated incident response on Incident IO and connected it to the signals teams already used.
+client_context: Incident handling spread across tooling that carried licensing cost and fragmented the response process.
+challenge: The team needed one streamlined incident process without adding cost or losing the signals it already depended on.
+approach: Evaluated Incident IO, defined functional requirements, coordinated timelines with stakeholders, and led the technical team through integrations with Backstage, Cloud Watch, Prometheus and Opensearch.
+outcome: Lower licensing costs and a more streamlined, efficient incident management process.
+metrics:
+  - Reduced licensing costs
+  - Streamlined incident process
+services:
+  - sdlc-infrastructure-as-code
+  - sre-reliability
 role: DevOps & SRE Leadership
 technologies:
   - Prometheus
@@ -8,8 +19,5 @@ technologies:
   - Opensearch
   - Backstage
   - GitOps
+featured: false
 ---
-Led the migration of the company's Incident Management tool to Incident IO. Key responsibilities included evaluating the new platform, defining functional requirements, coordinating timelines with stakeholders, and managing the technical team throughout implementation. Executed integrations with existing infrastructure components including Backstage, Cloud Watch, Prometheus, and Opensearch.
-Key Outcomes:
-- Reduced licensing costs
-- Implemented a more streamlined and efficient incident management process

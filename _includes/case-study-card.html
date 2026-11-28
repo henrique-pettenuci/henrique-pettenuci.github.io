@@ -1,0 +1,18 @@
+<article class="case-study-card">
+  {%- assign heading = include.heading | default: "h3" -%}
+  <p class="case-study-card-label">{{ include.project.services | first | replace: '-', ' ' | capitalize }}</p>
+  <{{ heading }} class="case-study-card-title">
+    <a href="{{ include.project.url | relative_url }}">{{ include.project.name }}</a>
+  </{{ heading }}>
+  <p class="case-study-card-summary">{{ include.project.description }}</p>
+
+  {%- if include.project.metrics and include.project.metrics.size > 0 -%}
+    <ul class="chip-list">
+      {%- for metric in include.project.metrics limit: 2 -%}
+        <li class="chip chip-brand">{{ metric | escape }}</li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+
+  <a class="section-link case-study-card-link" href="{{ include.project.url | relative_url }}">Read case study →</a>
+</article>

@@ -1,16 +1,22 @@
 ---
+layout: case-study
 name: Service Mesh (Istio) implementation
-description: Implemented Istio as the company's Service Mesh solution, enhancing observability, internal application routing, and security.
+description: Introduced Istio as the service mesh to improve routing, observability and internal security.
+client_context: Kubernetes services needing consistent traffic routing, mTLS and visibility across internal communication.
+challenge: Internal application routing and observability were limited, and network costs and security needed attention.
+approach: Led the analysis and selection of Istio, then the technical implementation — mTLS for internal communication, traffic balancing, multi-cluster communication and circuit breakers — with stakeholder coordination and team training on the new capabilities.
+outcome: Improved observability, enhanced internal application routing and security, and reduced network costs.
+metrics:
+  - Improved observability
+  - Reduced network costs
+  - Stronger internal security
+services:
+  - platform-cloud
 role: DevOps & SRE Manager
 technologies:
   - Kubernetes
   - AWS
   - Istio
   - AWS EKS
+featured: true
 ---
-Led the analysis and selection of Istio as the company's Service Mesh solution. Responsibilities included technical leadership for implementation activities, exploring mTLS for internal communication, traffic balancing, multi-cluster communication, and circuit breaker features. Coordinated with stakeholders and delivered team training on the new capabilities.
-Key Outcomes:
-- Improved observability
-- Enhanced internal application routing
-- Reduced network costs
-- Increased environment security

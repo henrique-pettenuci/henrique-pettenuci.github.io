@@ -1,0 +1,69 @@
+---
+layout: default
+---
+<article class="service-page">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ '/' | relative_url }}">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="{{ '/services/' | relative_url }}">Services</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ page.name }}</span>
+  </nav>
+
+  <header class="service-page-header">
+    <span class="section-label">Practice</span>
+    <h1>{{ page.name }}</h1>
+    <p class="service-summary">{{ page.short_description }}</p>
+  </header>
+
+  <section class="service-section" aria-labelledby="when-to-engage">
+    <h2 id="when-to-engage">When to engage</h2>
+    <p class="service-symptom">{{ page.symptom }}</p>
+  </section>
+
+  <section class="service-section" aria-labelledby="how-we-help">
+    <h2 id="how-we-help">How we can help</h2>
+    <ol class="numbered-list">
+      {%- for capability in page.capabilities -%}
+        <li>{{ capability }}</li>
+      {%- endfor -%}
+    </ol>
+  </section>
+
+  <section class="service-section" aria-labelledby="engagement-formats">
+    <h2 id="engagement-formats">Engagement formats</h2>
+    <ul class="chip-list">
+      {%- for format in page.formats -%}
+        <li class="chip">{{ format }}</li>
+      {%- endfor -%}
+    </ul>
+  </section>
+
+  <section class="service-section" aria-labelledby="what-you-receive">
+    <h2 id="what-you-receive">What you receive</h2>
+    <ul class="check-list">
+      {%- for deliverable in page.deliverables -%}
+        <li>{{ deliverable }}</li>
+      {%- endfor -%}
+    </ul>
+    <p class="service-boundary">No 24×7 coverage or guaranteed response time is presumed; scope and SLAs are agreed up front.</p>
+  </section>
+
+  {%- if page.related and page.related.size > 0 -%}
+    <section class="service-section service-related" aria-labelledby="related-practices">
+      <h2 id="related-practices">Related practice</h2>
+      <ul class="related-list">
+        {%- for slug in page.related -%}
+          {%- assign related_service = site.services | where: "slug", slug | first -%}
+          <li>
+            <a href="{{ '/services/' | relative_url }}{{ slug }}/">{{ related_service.name | default: slug }} →</a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </section>
+  {%- endif -%}
+
+</article>
+
+{% include cta.html %}
