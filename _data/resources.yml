@@ -1,0 +1,13 @@
+items:
+  - title: Guides
+    slug: guides
+    description: Practical notes on platform, reliability and delivery work.
+  - title: Templates
+    slug: templates
+    description: Reusable documents to get a practice off the ground.
+  - title: Checklists
+    slug: checklists
+    description: Short lists for reviews, migrations and incident follow-up.
+  - title: Glossary
+    slug: glossary
+    description: Plain-language definitions for the terms we use.

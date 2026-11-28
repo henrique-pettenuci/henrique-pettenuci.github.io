@@ -1,6 +1,6 @@
 ---
 layout: redirect
 permalink: /blog/
-redirect_to: /thinking/
+redirect_to: /insights/
 sitemap: false
 ---

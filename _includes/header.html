@@ -1,6 +1,12 @@
 <header class="site-header" role="banner">
-  <div class="wrapper">
-    <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+  <div class="wrapper site-header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="Pettenuci Consulting — home">
+      <img class="brand-mark" src="{{ '/assets/img/monogram.svg' | relative_url }}" alt="" width="36" height="36">
+      <span class="brand-wordmark">
+        <span class="brand-name">Pettenuci</span>
+        <span class="brand-sub">Consulting</span>
+      </span>
+    </a>
 
     <nav class="site-nav" aria-label="Main">
       <input type="checkbox" id="nav-trigger" class="nav-trigger" />
@@ -15,17 +21,20 @@
 
       <div class="trigger">
         {%- for item in site.data.navigation -%}
+          {%- assign nav_url = item.url -%}
           {%- assign is_current = false -%}
-          {%- if item.url == '/' and page.url == '/' -%}
+          {%- if nav_url == '/' and page.url == '/' -%}
             {%- assign is_current = true -%}
-          {%- elsif item.url == '/work/' and page.collection == 'projects' -%}
+          {%- elsif nav_url == '/case-studies/' and page.collection == 'projects' -%}
             {%- assign is_current = true -%}
-          {%- elsif item.url == '/thinking/' and page.collection == 'posts' -%}
+          {%- elsif nav_url == '/insights/' and page.collection == 'posts' -%}
             {%- assign is_current = true -%}
-          {%- elsif item.url != '/' and page.url contains item.url -%}
+          {%- elsif nav_url == '/services/' and page.collection == 'services' -%}
+            {%- assign is_current = true -%}
+          {%- elsif nav_url != '/' and page.url contains nav_url -%}
             {%- assign is_current = true -%}
           {%- endif -%}
-          <a class="page-link" href="{{ item.url | relative_url }}"{% if is_current %} aria-current="page"{% endif %}>{{ item.title | escape }}</a>
+          <a class="page-link" href="{{ nav_url | relative_url }}"{% if is_current %} aria-current="page"{% endif %}>{{ item.title | escape }}</a>
         {%- endfor -%}
       </div>
     </nav>

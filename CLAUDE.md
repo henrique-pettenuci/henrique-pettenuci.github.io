@@ -66,3 +66,6 @@ Add one line here when you discover something non-obvious, with the date and the
 - 2026-11-28 — Pages uses a custom workflow; a repository `CNAME` is ignored there, so none is needed.
 - 2026-11-28 — Custom domain is Cloudflare-proxied; HTTPS at the Pages origin is not guaranteed unless **Enforce HTTPS** is on.
 - 2026-11-28 — `Gemfile.lock` is committed; keep it in sync with the Ruby 3.3 workflow after dependency changes.
+- 2026-11-28 — `sips` renders SVG to PNG locally but cannot write ICO; assemble `favicon.ico` as PNG-in-ICO from 16/32/48 px renders.
+- 2026-11-28 — Phase 1 moved the legacy experience/CV prose into `_drafts/` before redirecting its old URLs; Phase 2 should reuse it, not delete it.
+- 2026-11-28 — Phase 1 nav/homepage intentionally point at Phase 2/3 URLs (`/services/`, `/case-studies/`, `/insights/`, `/contact/`, `/docs/`, legal pages); a link checker will flag them until those phases land.

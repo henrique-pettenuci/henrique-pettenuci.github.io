@@ -3,23 +3,94 @@ layout: default
 ---
 
 <div class="home">
-  <section class="hero">
-    <p class="hero-kicker">DevOps &amp; SRE Leadership</p>
-    <h1 class="hero-title">{{ site.author.name | default: site.title }}</h1>
-    <p class="hero-description">{{ site.description }}</p>
+  <section class="hero" aria-labelledby="hero-title">
+    <p class="hero-kicker">Technology consulting, powered by AI</p>
+    <h1 class="hero-title" id="hero-title">
+      <span class="hero-line">Reliable platforms.</span>
+      <span class="hero-line">Lower cloud spend.</span>
+      <span class="hero-line">Faster delivery.</span>
+      <span class="hero-line hero-line-accent">Powered by AI.</span>
+    </h1>
     <div class="hero-actions">
-      <a class="button button-ghost" href="{{ '/work/' | relative_url }}">View Work</a>
-      <a class="button button-ghost" href="{{ '/about/' | relative_url }}">About Me</a>
-      <a class="button button-primary" href="{{ '/lets-talk/' | relative_url }}">Let's Talk</a>
+      <a class="button button-primary" href="#practices">Explore our practices</a>
+      <a class="button button-ghost" href="{{ '/contact/' | relative_url }}">Start a conversation</a>
     </div>
   </section>
 
   {{ content }}
 
-  <section class="section-block">
+  <section class="section-block" id="practices" aria-labelledby="practices-title">
     <div class="section-header">
-      <h2 class="section-title">Featured Projects</h2>
-      <a class="section-link" href="{{ '/work/' | relative_url }}">See all</a>
+      <div>
+        <span class="section-label">01 / Practices</span>
+        <h2 class="section-title" id="practices-title">Where we work</h2>
+      </div>
+      <a class="section-link" href="{{ '/services/' | relative_url }}">All practices</a>
+    </div>
+    <div class="practice-grid">
+      <a class="practice-card" href="{{ '/services/platform-cloud/' | relative_url }}">
+        <span class="practice-number">01</span>
+        <h3 class="practice-title">Platform &amp; Cloud</h3>
+        <p class="practice-description">Design and modernize the platform your teams build on: Kubernetes, GitOps, service mesh and cloud foundations.</p>
+        <span class="practice-link">Explore practice →</span>
+      </a>
+      <a class="practice-card" href="{{ '/services/sre-reliability/' | relative_url }}">
+        <span class="practice-number">02</span>
+        <h3 class="practice-title">SRE &amp; Reliability</h3>
+        <p class="practice-description">Build the practices that make systems dependable: incident management, SLOs, observability and postmortems.</p>
+        <span class="practice-link">Explore practice →</span>
+      </a>
+      <a class="practice-card" href="{{ '/services/sdlc-infrastructure-as-code/' | relative_url }}">
+        <span class="practice-number">03</span>
+        <h3 class="practice-title">SDLC &amp; Infrastructure as Code</h3>
+        <p class="practice-description">Make changes to software and infrastructure repeatable, safe and fast across the full SDLC — from planning and code through build, test, release and operation, with infrastructure-as-code as one part of the lifecycle.</p>
+        <span class="practice-link">Explore practice →</span>
+      </a>
+      <a class="practice-card" href="{{ '/services/finops-ai/' | relative_url }}">
+        <span class="practice-number">04</span>
+        <h3 class="practice-title">FinOps &amp; AI</h3>
+        <p class="practice-description">Understand and steer cloud spend, and apply AI agents to remove operational toil.</p>
+        <span class="practice-link">Explore practice →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section-block" aria-labelledby="process-title">
+    <div class="section-header">
+      <div>
+        <span class="section-label">02 / How we work</span>
+        <h2 class="section-title" id="process-title">A clear path from scenario to handover</h2>
+      </div>
+    </div>
+    <div class="process-layout">
+      <ol class="process-list">
+        {%- for step in site.data.process.steps -%}
+          <li class="process-step">
+            <span class="process-step-index">{{ forloop.index | prepend: '0' }}</span>
+            <div>
+              <p class="process-tag">{{ step.label }}</p>
+              <h3>{{ step.title }}</h3>
+              <p>{{ step.description }}</p>
+            </div>
+          </li>
+        {%- endfor -%}
+      </ol>
+      <aside class="process-note">
+        <p class="section-label">The boundary</p>
+        <p class="process-note-title">Clear scope, clear expectations.</p>
+        <p>No 24×7 coverage or guaranteed response time is presumed; scope and SLAs are agreed up front.</p>
+        <a class="section-link" href="{{ '/contact/' | relative_url }}">Discuss an engagement →</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section-block" aria-labelledby="case-studies-title">
+    <div class="section-header">
+      <div>
+        <span class="section-label">03 / Proof</span>
+        <h2 class="section-title" id="case-studies-title">Selected case studies</h2>
+      </div>
+      <a class="section-link" href="{{ '/case-studies/' | relative_url }}">See all</a>
     </div>
     <div class="project-grid">
       {%- for project in site.projects limit: 3 -%}
@@ -28,30 +99,63 @@ layout: default
     </div>
   </section>
 
+  <section class="section-block" aria-labelledby="resources-title">
+    <div class="section-header">
+      <div>
+        <span class="section-label">04 / Free resources</span>
+        <h2 class="section-title" id="resources-title">Use what we've learned</h2>
+      </div>
+      <a class="section-link" href="{{ '/docs/' | relative_url }}">Browse all resources</a>
+    </div>
+    <div class="resource-grid">
+      {%- for item in site.data.resources.items -%}
+        <a class="resource-card" href="{{ '/docs/' | relative_url }}{{ item.slug }}/">
+          <span class="resource-type">{{ item.title }}</span>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.description }}</p>
+          <span class="resource-card-footer">Open →</span>
+        </a>
+      {%- endfor -%}
+    </div>
+    <p class="resources-footnote">Looking for written perspectives instead? <a href="{{ '/insights/' | relative_url }}">Read our insights</a>.</p>
+  </section>
+
+  <section class="org-strip" aria-labelledby="organizations-title">
+    <span class="section-label" id="organizations-title">Experience across</span>
+    <ul class="org-list">
+      {%- for name in site.data.organizations.names -%}
+        <li>{{ name | escape }}</li>
+      {%- endfor -%}
+    </ul>
+    <p class="org-disclaimer">{{ site.data.organizations.disclaimer | escape }}</p>
+  </section>
+
   {%- if site.posts.size > 0 -%}
-    <section class="section-block">
+    <section class="section-block" aria-labelledby="insights-title">
       <div class="section-header">
-        <h2 class="section-title">Recent Writing</h2>
+        <div>
+          <span class="section-label">05 / Insights</span>
+          <h2 class="section-title" id="insights-title">Recent thinking</h2>
+        </div>
+        <a class="section-link" href="{{ '/insights/' | relative_url }}">All insights</a>
       </div>
       <ul class="post-list">
-        {%- for post in site.posts limit: 4 -%}
-        <li class="post-card">
-          {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
-          <span class="post-list-meta">{{ post.date | date: date_format }}</span>
-          <h3>
-            <a class="post-link" href="{{ post.url | relative_url }}">
-              {{ post.title | escape }}
-            </a>
-          </h3>
-          {%- if post.excerpt -%}
-            <p>{{ post.excerpt | strip_html | truncate: 150 }}</p>
-          {%- endif -%}
-        </li>
+        {%- for post in site.posts limit: 3 -%}
+          <li class="post-card">
+            {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
+            <span class="post-list-meta">{{ post.date | date: date_format }}</span>
+            <h3>
+              <a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+            </h3>
+            {%- if post.excerpt -%}
+              <p>{{ post.excerpt | strip_html | truncate: 150 }}</p>
+            {%- endif -%}
+          </li>
         {%- endfor -%}
       </ul>
     </section>
   {%- endif -%}
 
-{% include cta.html %}
+  {% include cta.html %}
 
 </div>

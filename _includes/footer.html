@@ -1,43 +1,44 @@
-<footer class="site-footer h-card">
-    <data class="u-url" href="{{ '/' | relative_url }}"></data>
-  
-    <div class="wrapper">
-      <div class="footer-col-wrapper">
-        <div class="footer-col footer-col-1">
-            {%- if site.author %}
-              <ul class="contact-list">
-                {% if site.author.name -%}
-                  <li class="p-name">{{ site.author.name | escape }}</li>
-                {% endif -%}
-                {% if site.author.email -%}
-                  <li><a class="u-email" href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></li>
-                {%- endif %}
-              </ul>
-            {%- endif %}
-        </div>
+<footer class="site-footer">
+  <data class="u-url" href="{{ '/' | relative_url }}" hidden></data>
 
-        <div class="footer-col footer-col-2">
-            <div class="social-links">
-                {%- include social.html -%}
-            </div>
-        </div>
-        
-        <div class="footer-col footer-col-3">
-            <p>{{ site.description | escape }}</p>
-        </div>
+  <div class="wrapper">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="{{ '/' | relative_url }}" aria-label="Pettenuci Consulting — home">
+          <img class="brand-mark" src="{{ '/assets/img/monogram.svg' | relative_url }}" alt="" width="32" height="32">
+          <span class="brand-wordmark">
+            <span class="brand-name">Pettenuci</span>
+            <span class="brand-sub">Consulting</span>
+          </span>
+        </a>
+        <p>{{ site.description | escape }}</p>
       </div>
-      
-      <p class="feed-subscribe">
-          <a href="{{ site.feed.path | default: 'feed.xml' | absolute_url }}">
-          <svg class="svg-icon orange">
-              <path d="M12.8 16C12.8 8.978 7.022 3.2 0 3.2V0c8.777 0 16 7.223 16 16h-3.2zM2.194
-              11.61c1.21 0 2.195.985 2.195 2.196 0 1.21-.99 2.194-2.2 2.194C.98 16 0 15.017 0
-              13.806c0-1.21.983-2.195 2.194-2.195zM10.606
-              16h-3.11c0-4.113-3.383-7.497-7.496-7.497v-3.11c5.818 0 10.606 4.79 10.606 10.607z"
-              />
-          </svg><span>Subscribe</span>
-          </a>
-      </p>
-      
+
+      <div class="footer-column">
+        <p class="footer-heading-alt">Explore</p>
+        <ul class="footer-nav">
+          {%- for item in site.data.navigation -%}
+            <li><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <p class="footer-heading-alt">Get in touch</p>
+        <ul class="footer-channels">
+          <li><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></li>
+          <li><a href="https://www.linkedin.com/in/{{ site.linkedin_username }}">LinkedIn</a></li>
+          <li><a href="https://x.com/{{ site.twitter.username }}">X / Twitter</a></li>
+          <li><a href="https://github.com/{{ site.github_username }}">GitHub</a></li>
+          <li><a href="{{ site.feed.path | default: 'feed.xml' | absolute_url }}">RSS feed</a></li>
+        </ul>
+      </div>
     </div>
+
+    <div class="footer-bottom">
+      <span>© {{ site.time | date: "%Y" }} Pettenuci Consulting</span>
+      <a href="{{ '/privacy/' | relative_url }}">Privacy</a>
+      <a href="{{ '/terms/' | relative_url }}">Terms</a>
+    </div>
+  </div>
 </footer>

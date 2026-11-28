@@ -1,15 +1,17 @@
 ---
 permalink: /404.html
 layout: page
+title: Page not found
+sitemap: false
 ---
 
 <style type="text/css" media="screen">
-  .container {
+  .not-found {
     margin: 10px auto;
     max-width: 600px;
     text-align: center;
   }
-  h1 {
+  .not-found h1 {
     margin: 30px 0;
     font-size: 4em;
     line-height: 1;
@@ -17,9 +19,9 @@ layout: page
   }
 </style>
 
-<div class="container">
+<div class="not-found">
   <h1>404</h1>
 
-  <p>It looks like you're lost. The page you're looking for isn't here.</p>
-  <p>But don't worry, you can go back to the <a href="/">home page</a> and try again!</p>
+  <p>That page isn't part of this site. The link may be out of date, or the page may have moved.</p>
+  <p>Head back to the <a href="{{ '/' | relative_url }}">home page</a>, or explore our <a href="{{ '/services/' | relative_url }}">practices</a>.</p>
 </div>

@@ -6,6 +6,7 @@
 @use "minima/footer";
 @use "minima/header";
 @use "minima/syntax-highlighting";
+@use "minima/components";
 
 //////////////
 // Theme: light by default, dark via prefers-color-scheme.
@@ -19,6 +20,12 @@
   --border:       #d3dbdc;
   --text:         #12171a;
   --text-muted:   #455156;
+  --brand:        #0f766e;
+  --brand-strong: #0a524d;
+  --on-brand:     #ffffff;
+  --surface-alt:  #eef3f3;
+  --line:         #d3dbdc;
+  --shadow:       0 12px 32px rgba(15, 40, 38, 0.08);
   --accent:       #0f766e;
   --accent-hover: #0a524d;
   --on-accent:    #ffffff;
@@ -39,6 +46,12 @@
     --border:       #2c353a;
     --text:         #eaeeef;
     --text-muted:   #a7b3b6;
+    --brand:        #5eead4;
+    --brand-strong: #99f6e4;
+    --on-brand:     #06201d;
+    --surface-alt:  #1a2124;
+    --line:         #2c353a;
+    --shadow:       0 12px 32px rgba(0, 0, 0, 0.35);
     --accent:       #5eead4;
     --accent-hover: #99f6e4;
     --on-accent:    #06201d;
