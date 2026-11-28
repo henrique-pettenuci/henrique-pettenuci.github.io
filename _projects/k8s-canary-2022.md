@@ -1,6 +1,18 @@
 ---
+layout: case-study
 name: Canary rollout Kubernetes cluster
-description: Led a canary rollout of a new Kubernetes cluster on AWS EKS, implementing best practices for security, scalability, and cost optimization while ensuring compliance with regulatory standards.
+description: Rolled out a new EKS cluster with canary traffic shifts, GitOps and right-sized nodes.
+client_context: A Kubernetes platform on AWS EKS that needed a modernized cluster foundation without service interruption.
+challenge: Cluster changes had to meet regulatory requirements while improving security, scalability and cost, with a gradual rollout instead of a cutover.
+approach: Developed Terraform recipes for EKS clusters, adopted Karpenter for node management, moved nodes to Bottlerocket, deployed Argo CD for GitOps processes, and migrated traffic between clusters with a canary strategy.
+outcome: Higher cluster maturity, better security, improved operational agility and observability, and lower costs.
+metrics:
+  - Canary traffic shift between clusters
+  - Improved security
+  - Lower costs
+services:
+  - sdlc-infrastructure-as-code
+  - platform-cloud
 role: Staff DevOps Engineer
 technologies:
   - ArgoCD
@@ -8,10 +20,5 @@ technologies:
   - Bottlerocket
   - Terraform
   - AWS EKS
+featured: false
 ---
-Responsible for developing Terraform recipes to deploy Kubernetes clusters on AWS EKS, meeting all environment requirements and ensuring compliance with regulatory standards. Implemented Karpenter for enhanced node management, migrated node operating system to Bottlerocket, and deployed ArgoCD for GitOps processes. The rollout was executed using a canary strategy, migrating traffic between clusters gradually.
-Key Outcomes:
-- Significantly increased Kubernetes cluster maturity
-- Improved security
-- Enhanced operational agility and observability
-- Reduced costs

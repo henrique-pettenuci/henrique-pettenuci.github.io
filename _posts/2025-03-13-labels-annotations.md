@@ -4,6 +4,8 @@ title:  "Annotations vs Labels in Kubernetes: Understand the Differences"
 date:   2025-03-13 12:30:00 +0000
 categories: kubernetes
 tags: labels
+author: Henrique Pettenuci
+service: platform-cloud
 ---
 
 Kubernetes is a powerful container orchestration tool that offers many ways to organize and manage resources. Two such methods are through labels and annotations. They may seem similar at first sight, but each serves a very distinct purpose. I will explore these differences and show practical examples of how labels can be used, as well as demonstrate how some tools and operators use annotations to read configurations to help in cluster operation and maintenance.

@@ -92,9 +92,10 @@ layout: default
       </div>
       <a class="section-link" href="{{ '/case-studies/' | relative_url }}">See all</a>
     </div>
-    <div class="project-grid">
-      {%- for project in site.projects limit: 3 -%}
-        {%- include project-card.html project=project -%}
+    <div class="case-study-grid">
+      {%- assign featured_projects = site.projects | where: "featured", true | limit: 3 -%}
+      {%- for project in featured_projects -%}
+        {%- include case-study-card.html project=project -%}
       {%- endfor -%}
     </div>
   </section>
