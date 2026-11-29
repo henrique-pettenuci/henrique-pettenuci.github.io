@@ -1,0 +1,45 @@
+{%- if page.structured_data == 'organization' -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": {{ "/" | absolute_url | append: "#organization" | jsonify }},
+  "name": {{ site.title | jsonify }},
+  "url": {{ "/" | absolute_url | jsonify }},
+  "description": {{ site.description | jsonify }},
+  "logo": {{ "/assets/img/logo.svg" | absolute_url | jsonify }},
+  "image": {{ site.image | absolute_url | jsonify }},
+  "email": {{ site.author.email | jsonify }},
+  "founder": {
+    "@type": "Person",
+    "@id": {{ "/about/founder/" | absolute_url | append: "#person" | jsonify }},
+    "name": {{ site.author.founder.name | jsonify }},
+    "url": {{ "/about/founder/" | absolute_url | jsonify }}
+  }
+}
+</script>
+{%- elsif page.structured_data == 'person' -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": {{ "/about/founder/" | absolute_url | append: "#person" | jsonify }},
+  "name": {{ site.author.founder.name | jsonify }},
+  "url": {{ "/about/founder/" | absolute_url | jsonify }},
+  "image": {{ "/assets/img/about.jpg" | absolute_url | jsonify }},
+  "email": {{ site.author.founder.email | jsonify }},
+  "jobTitle": "Founder",
+  "worksFor": {
+    "@type": "Organization",
+    "@id": {{ "/" | absolute_url | append: "#organization" | jsonify }},
+    "name": {{ site.title | jsonify }},
+    "url": {{ "/" | absolute_url | jsonify }}
+  },
+  "sameAs": [
+    {{ "https://www.linkedin.com/in/" | append: site.author.founder.linkedin | jsonify }},
+    {{ "https://x.com/" | append: site.author.founder.twitter | jsonify }},
+    {{ "https://github.com/" | append: site.github_username | jsonify }}
+  ]
+}
+</script>
+{%- endif -%}

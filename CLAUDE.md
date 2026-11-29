@@ -71,3 +71,8 @@ Add one line here when you discover something non-obvious, with the date and the
 - 2026-11-28 — Phase 1 nav/homepage pointed at future URLs; Phase 2 now provides `/services/`, `/case-studies/`, `/insights/`, `/contact/` and the legal pages, while `/docs/` still awaits Phase 3.
 - 2026-11-28 — Quote front-matter values that contain `: ` (for example service descriptions); unquoted values raise YAML "mapping values are not allowed" errors.
 - 2026-11-28 — Container builds to a second host-mounted temp dir can fail with `EACCES`; build to an in-repo destination such as `.build-check` and remove it after verification.
+- 2026-11-28 — just-the-docs 0.12 reads overrides from `docs/_sass/custom/custom.scss` and color schemes from `docs/_sass/color_schemes/*.scss`; a root `docs/_sass/custom.scss` is ignored.
+- 2026-11-28 — just-the-docs emits `aux_links` URLs verbatim (no `relative_url`), so links back to the main site must be absolute; docs permalinks must be source-relative (`/` for the docs home), or the output becomes `/docs/docs/`.
+- 2026-11-28 — Minima's bundled Google Analytics include uses legacy `analytics.js` even with a GA4 `G-...` ID; the local `_includes/google-analytics.html` override uses `gtag.js` for page views only.
+- 2026-11-28 — jekyll-seo-tag reads `image` from page data, not site config alone; the docs build needs a `defaults` image value (absolute URL) for OG/Twitter cards.
+- 2026-11-28 — Minima's default layout has no skip link; a local `_layouts/default.html` override adds one and gives `<main>` the `main-content` id.

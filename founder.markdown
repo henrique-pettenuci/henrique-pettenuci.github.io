@@ -3,6 +3,7 @@ layout: page
 title: Henrique Pettenuci
 permalink: /about/founder/
 description: Henrique Pettenuci, founder of Pettenuci Consulting — a career close to platforms, reliability and delivery.
+structured_data: person
 ---
 
 <div class="about-profile">

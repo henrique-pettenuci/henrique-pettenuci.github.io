@@ -230,6 +230,23 @@ strong {
   border: 0;
 }
 
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.6rem 0.9rem;
+  color: var(--on-brand);
+  background-color: var(--brand);
+  border-radius: $radius-sm;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:focus {
+    top: 1rem;
+  }
+}
+
 :focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
