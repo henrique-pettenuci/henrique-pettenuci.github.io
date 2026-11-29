@@ -1,0 +1,31 @@
+// Brand alignment for the docs build. Keep structural styles in the theme.
+.main-content {
+  h1,
+  h2,
+  h3 {
+    font-family: "Space Grotesk", "Instrument Sans", system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  a {
+    text-underline-offset: 0.15em;
+  }
+}
+
+.side-bar .site-title,
+.aux-nav .site-button {
+  font-family: "Space Grotesk", "Instrument Sans", system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.nav-list {
+  .active > a,
+  .active > .nav-list-expander {
+    color: #0a524d;
+    font-weight: 600;
+  }
+}
+
+footer {
+  font-size: 0.875rem;
+}
