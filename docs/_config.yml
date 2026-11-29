@@ -1,0 +1,41 @@
+title: Pettenuci Consulting Resources
+description: Free guides, templates, checklists and reference material.
+lang: en
+baseurl: /docs
+url: https://www.pettenuci.com
+theme: just-the-docs
+color_scheme: pettenuci
+search_enabled: true
+heading_anchors: true
+nav_sort: case_insensitive
+back_to_top: true
+back_to_top_text: Back to top
+favicon_ico: /favicon.ico
+image: https://www.pettenuci.com/assets/img/og-card.png
+ga_tracking: G-8WS4RVS07C
+
+# Auxiliary links are emitted verbatim by the theme (no relative_url), so
+# these point at the main site rather than back into /docs/.
+aux_links:
+  "Pettenuci Consulting": https://www.pettenuci.com/
+  "Insights": https://www.pettenuci.com/insights/
+  "Contact": https://www.pettenuci.com/contact/
+aux_links_new_tab: false
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-include-cache
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
+  - .DS_Store
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+      image: https://www.pettenuci.com/assets/img/og-card.png

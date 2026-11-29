@@ -39,6 +39,10 @@ jobs:
         run: bundle exec jekyll build --destination ./_site
         env:
           JEKYLL_ENV: production
+      - name: Build docs
+        run: bundle exec jekyll build --source docs --destination ./_site/docs
+        env:
+          JEKYLL_ENV: production
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
 
