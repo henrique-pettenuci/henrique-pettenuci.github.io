@@ -1,9 +1,9 @@
 ---
 layout: service
-name: SRE & Reliability
+name: "Reliability & SRE"
 slug: sre-reliability
 nav_order: 2
-short_description: "Build the practices that make systems dependable: incident management, SLOs, observability and postmortems."
+short_description: "Build and operate systems that are reliable, observable and secure, with SLOs, SLIs, error budgets and incident management."
 symptom: Incidents are chaotic; alert noise is high; nobody owns reliability end-to-end.
 capabilities:
   - Incident management practice design

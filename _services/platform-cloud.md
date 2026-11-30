@@ -1,9 +1,9 @@
 ---
 layout: service
-name: Platform & Cloud
+name: "Platform & Cloud"
 slug: platform-cloud
 nav_order: 1
-short_description: "Design and modernize the platform your teams build on: Kubernetes, GitOps, service mesh and cloud foundations."
+short_description: "Design and modernize the platform your teams build on Cloud foundations, Containers, Kubernetes, GitOps and AI processes."
 symptom: Cluster upgrades are painful; deployments are slow or risky; the platform team has become a ticket queue.
 capabilities:
   - Platform assessment and target architecture

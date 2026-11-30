@@ -28,30 +28,15 @@ layout: default
       <a class="section-link" href="{{ '/services/' | relative_url }}">All practices</a>
     </div>
     <div class="practice-grid">
-      <a class="practice-card" href="{{ '/services/platform-cloud/' | relative_url }}">
-        <span class="practice-number">01</span>
-        <h3 class="practice-title">Platform &amp; Cloud</h3>
-        <p class="practice-description">Design and modernize the platform your teams build on: Kubernetes, GitOps, service mesh and cloud foundations.</p>
-        <span class="practice-link">Explore practice →</span>
-      </a>
-      <a class="practice-card" href="{{ '/services/sre-reliability/' | relative_url }}">
-        <span class="practice-number">02</span>
-        <h3 class="practice-title">SRE &amp; Reliability</h3>
-        <p class="practice-description">Build the practices that make systems dependable: incident management, SLOs, observability and postmortems.</p>
-        <span class="practice-link">Explore practice →</span>
-      </a>
-      <a class="practice-card" href="{{ '/services/sdlc-infrastructure-as-code/' | relative_url }}">
-        <span class="practice-number">03</span>
-        <h3 class="practice-title">SDLC &amp; Infrastructure as Code</h3>
-        <p class="practice-description">Make changes to software and infrastructure repeatable, safe and fast across the full SDLC — from planning and code through build, test, release and operation, with infrastructure-as-code as one part of the lifecycle.</p>
-        <span class="practice-link">Explore practice →</span>
-      </a>
-      <a class="practice-card" href="{{ '/services/finops-ai/' | relative_url }}">
-        <span class="practice-number">04</span>
-        <h3 class="practice-title">FinOps &amp; AI</h3>
-        <p class="practice-description">Understand and steer cloud spend, and apply AI agents to remove operational toil.</p>
-        <span class="practice-link">Explore practice →</span>
-      </a>
+      {%- assign ordered_services = site.services | sort: "nav_order" -%}
+      {%- for service in ordered_services -%}
+        <a class="practice-card" href="{{ service.url | relative_url }}">
+          <span class="practice-number">{{ forloop.index | prepend: '0' }}</span>
+          <h3 class="practice-title">{{ service.name | escape }}</h3>
+          <p class="practice-description">{{ service.short_description | escape }}</p>
+          <span class="practice-link">Explore practice →</span>
+        </a>
+      {%- endfor -%}
     </div>
   </section>
 
