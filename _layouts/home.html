@@ -121,14 +121,15 @@ layout: default
     <p class="resources-footnote">Looking for written perspectives instead? <a href="{{ '/insights/' | relative_url }}">Read our insights</a>.</p>
   </section>
 
-  <section class="org-strip" aria-labelledby="organizations-title">
-    <span class="section-label" id="organizations-title">Experience across</span>
+  <section class="org-strip" aria-labelledby="experience-title">
+    <span class="section-label" id="experience-title">Experience across</span>
+    <p class="org-scope">{{ site.data.experience.scope | escape }}</p>
     <ul class="org-list">
-      {%- for name in site.data.organizations.names -%}
-        <li>{{ name | escape }}</li>
+      {%- for market in site.data.experience.markets -%}
+        <li>{{ market | escape }}</li>
       {%- endfor -%}
     </ul>
-    <p class="org-disclaimer">{{ site.data.organizations.disclaimer | escape }}</p>
+    <p class="org-disclaimer">{{ site.data.experience.disclaimer | escape }}</p>
   </section>
 
   {%- if site.posts.size > 0 -%}
