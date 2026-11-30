@@ -6,8 +6,6 @@ description: Full chronological curriculum vitae of Henrique Pettenuci, kept for
 sitemap: false
 ---
 
-<p class="page-intro">Archived for reference. The current scope of work is described on the <a href="{{ '/about/founder/' | relative_url }}">founder page</a>; this page keeps the traditional chronology.</p>
-
 ## Work Experience
 
 #### DevOps & SRE Manager at Trustly

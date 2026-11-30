@@ -20,11 +20,9 @@ description: Tell us the situation — cloud cost, reliability, delivery bottlen
   <ul class="footer-channels contact-channels">
     <li>Email — <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></li>
     <li>LinkedIn — <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}">hpettenuci</a></li>
-    <li>X / Twitter — <a href="https://x.com/{{ site.twitter.username }}">@{{ site.twitter.username }}</a></li>
     <li>GitHub — <a href="https://github.com/{{ site.github_username }}">{{ site.github_username }}</a></li>
     <li>RSS feed — <a href="{{ site.feed.path | default: 'feed.xml' | absolute_url }}">Insights feed</a></li>
   </ul>
-  <p>There is no scheduling link or messaging app to use — email is the simplest way to start.</p>
 </section>
 
 <section class="section-block" aria-labelledby="contact-practices-title">

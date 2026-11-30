@@ -50,7 +50,7 @@ What ties it together is that technology decisions are also organizational decis
   <span class="section-label">02 / Scope and impact</span>
   <h2 class="section-title" id="founder-scope-title">Scope, decisions, complexity and impact</h2>
   <div class="founder-narrative" markdown="1">
-This page focuses on scope, decisions, complexity and impact rather than lists of responsibilities. For a traditional chronological history, see the [archived curriculum]({{ '/about/curriculum/' | relative_url }}).
+This page focuses on scope, decisions, complexity and impact rather than lists of responsibilities and technologies. For a traditional chronological history, see the [full curriculum]({{ '/about/curriculum/' | relative_url }}).
 
 ## Current role: DevOps & SRE Manager
 
