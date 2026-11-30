@@ -302,6 +302,12 @@
   border-bottom: 1px solid var(--line);
 }
 
+.org-scope {
+  max-width: 75ch;
+  margin: 0.5rem 0 0.75rem;
+  font-size: 0.95rem;
+}
+
 .org-list {
   display: flex;
   flex-wrap: wrap;
