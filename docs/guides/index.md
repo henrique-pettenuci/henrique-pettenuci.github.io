@@ -10,4 +10,7 @@ permalink: /guides/
 
 Short, focused notes from platform, reliability and delivery work.
 
-The first example is a [sample guide]({{ '/guides/sample-guide/' | relative_url }}). More guides are on the way.
+| Guide | Use it when |
+| --- | --- |
+| [Cost attribution starter]({{ '/guides/cost-attribution-starter/' | relative_url }}) | Multi-account AWS spend is hard to own and FinOps reviews stall on attribution. |
+| [Sample guide]({{ '/guides/sample-guide/' | relative_url }}) | You want the structural shape of a guide page (placeholder). |
