@@ -28,7 +28,7 @@ Fields: `name`, `description`, `client_context`, `challenge`, `approach`, `outco
 - Collection name is `projects`; public URLs are `/case-studies/<slug>/`.
 - Prefer `layout: case-study` when that layout exists.
 - Anonymize thoroughly; load `writing-anonymized-case-study` skill.
-- Mark uncleared quantified outcomes with an HTML comment `<!-- PENDING CLEARANCE: … -->` until Henrique confirms.
+- Quantified outcomes may publish when cleared; do not leave stale `PENDING CLEARANCE` comments in shipped case studies.
 
 ## Posts — `_posts/YYYY-MM-DD-slug.md`
 

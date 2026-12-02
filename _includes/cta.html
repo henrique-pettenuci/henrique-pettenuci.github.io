@@ -1,11 +1,10 @@
-<aside class="section-block cta-block" aria-label="Book a call">
+<aside class="section-block cta-block" aria-label="Get in touch">
   <div class="cta-copy">
     <p class="eyebrow">Next step</p>
-    <p><strong>Book a 30-min intro call</strong> to scope a fixed-price {{ site.booking_offer | default: "Cloud Cost & Reliability Assessment" }} — or tell us about cloud cost, reliability, delivery or incident process.</p>
+    <p><strong>Email me</strong> to scope a Cloud Cost &amp; Reliability Assessment — or tell me about cloud cost, reliability, delivery or incident process.</p>
   </div>
   <div class="cta-actions">
-    <a class="button button-primary" href="{{ site.booking_url }}"{% if site.booking_url contains '://' %} rel="noopener noreferrer" target="_blank"{% endif %}>{{ site.booking_cta_label | default: "Book a 30-min intro call" }}</a>
-    <a class="button button-ghost" href="mailto:{{ site.author.email }}">Email</a>
+    <a class="button button-primary" href="mailto:{{ site.author.email }}">{{ site.contact_cta_label | default: "Email me" }}</a>
     <a class="button button-ghost" href="https://www.linkedin.com/in/{{ site.linkedin_username }}">LinkedIn</a>
   </div>
 </aside>

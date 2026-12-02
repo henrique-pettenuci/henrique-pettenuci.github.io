@@ -22,4 +22,3 @@ technologies:
 featured: false
 ---
 
-<!-- PENDING CLEARANCE: confirm qualitative outcomes (fewer escalations, faster planning, shorter review cycles) are cleared to publish. -->

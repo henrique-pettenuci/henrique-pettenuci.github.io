@@ -20,4 +20,3 @@ technologies:
 featured: true
 ---
 
-<!-- PENDING CLEARANCE: confirm quantified result "20% lower monthly AWS bill" is cleared to publish. -->

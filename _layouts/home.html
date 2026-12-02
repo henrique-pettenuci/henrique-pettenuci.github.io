@@ -20,7 +20,7 @@ layout: default
         </h1>
         <p class="hero-support">Hands-on platform, SRE and FinOps work for fintech and regulated teams — led by a practitioner, not a slide deck.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="{{ site.booking_url }}"{% if site.booking_url contains '://' %} rel="noopener noreferrer" target="_blank"{% endif %}>{{ site.booking_cta_label | default: "Book a 30-min intro call" }}</a>
+          <a class="button button-primary" href="mailto:{{ site.author.email }}">{{ site.contact_cta_label | default: "Email me" }}</a>
           <a class="button button-ghost" href="#practices">Explore our practices</a>
         </div>
       </div>

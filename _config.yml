@@ -26,11 +26,9 @@ github_username:  henrique-pettenuci
 linkedin_username: hpettenuci
 google_analytics: G-8WS4RVS07C
 
-# Booking CTA — swap this placeholder for your Cal.com / Google Calendar appointment URL.
-# Used by header, hero, service pages, case studies and the contact page.
-booking_url: "https://cal.com/YOUR-HANDLE/intro"
-booking_cta_label: "Book a 30-min intro call"
-booking_offer: "Cloud Cost & Reliability Assessment"
+# Primary CTA is email (mailto:site.author.email). LinkedIn stays secondary.
+# Optional label override for header / hero / shared cta include.
+contact_cta_label: "Email me"
 
 collections:
   projects:

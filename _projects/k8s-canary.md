@@ -23,4 +23,3 @@ technologies:
 featured: false
 ---
 
-<!-- PENDING CLEARANCE: confirm qualitative claim "lower costs" is cleared to publish. -->

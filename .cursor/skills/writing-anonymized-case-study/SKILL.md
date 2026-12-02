@@ -67,7 +67,7 @@ Optional body markdown appears after the structured sections. Quote YAML values 
 1. **Pick a generic slug** — kebab-case, durable (`finops-multi-account`, `k8s-canary`, `incident-management`).
 2. **Draft structured fields** — context → challenge → approach → outcome; keep each to one tight paragraph unless complexity needs a short list in the body.
 3. **Strip fingerprints** — search the draft for proper nouns, vendor-as-client, and links; remove or generalize.
-4. **Metrics** — if a number is not cleared, either omit it or leave qualitative wording and add `<!-- PENDING CLEARANCE: … -->` in the source for Henrique.
+4. **Metrics** — publish cleared quantified/qualitative outcomes; omit uncleared numbers rather than shipping `PENDING CLEARANCE` comments.
 5. **Cross-link practices** — `services` must list real `_services` slugs.
 6. **Redirects** — if replacing a public slug, add a stub under `projects/` or a root page with `layout: redirect` and `redirect_to: /case-studies/<new>/`, `sitemap: false`.
 7. **CTA** — case-study layout should end with `{% include cta.html %}`; do not invent a priced offer block.
@@ -83,9 +83,9 @@ First person or close first-person consulting voice is fine when body prose is u
 - [ ] Slug is generic; old URLs redirect if needed
 - [ ] Front matter complete; YAML quoted where needed
 - [ ] `services` slugs resolve
-- [ ] Uncleared metrics marked or removed
+- [ ] Metrics are cleared to publish or omitted
 - [ ] No prices anywhere on the page
-- [ ] CTA remains book-a-call / shared `cta.html` pattern
+- [ ] CTA remains email-primary / shared `cta.html` pattern
 - [ ] Card fields (`name`, `description`, `metrics`) still make sense on `/case-studies/` and homepage featured slots
 
 ## Common mistakes
@@ -94,7 +94,7 @@ First person or close first-person consulting voice is fine when body prose is u
 | --- | --- |
 | Keeping a famous vendor tool name that *was* the engagement identity | Describe the capability (“incident management practice”) not the vendor |
 | Linking to a company-specific framework site | Remove link; describe the lifecycle practice |
-| Quantifying without clearance | Qualitative outcome + `PENDING CLEARANCE` comment |
+| Shipping uncleared metrics | Omit the number or get clearance before publish |
 | Renaming slug without redirect | Add `layout: redirect` stub |
 | Copy-pasting employer narrative from founder page into the case study | Keep case study self-contained and anonymized; flag founder overlap separately |
 

@@ -21,4 +21,3 @@ technologies:
 featured: true
 ---
 
-<!-- PENDING CLEARANCE: confirm qualitative claim "reduced network costs" is cleared to publish (no quantified figure stated). -->
