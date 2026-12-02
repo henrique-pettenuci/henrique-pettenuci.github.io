@@ -7,7 +7,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
 if ! command -v docker >/dev/null 2>&1; then
-  echo "error: docker is required for the Ruby 3.3 build (see CLAUDE.md / AGENTS.md)" >&2
+  echo "error: docker is required for the Ruby 3.3 build (see AGENTS.md)" >&2
   exit 1
 fi
 

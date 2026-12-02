@@ -2,7 +2,7 @@
 
 Jekyll site for [www.pettenuci.com](https://www.pettenuci.com/). The main site uses Minima with local overrides; the free-resources area at `/docs/` is a separate Jekyll build using `just-the-docs`, mounted under the same domain.
 
-For repository conventions and build gotchas, see [`CLAUDE.md`](CLAUDE.md).
+For Cursor agent instructions, rules, and gotchas, see [`AGENTS.md`](AGENTS.md) and `.cursor/`.
 
 ## Local builds
 

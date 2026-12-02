@@ -1,122 +1,109 @@
-# Agent instructions
+# AGENTS.md — Pettenuci Consulting
 
-This repository's canonical build/deploy guide is [`CLAUDE.md`](CLAUDE.md). Read it before making changes. When you discover a non-obvious build/deploy trap, add a dated line under **Gotchas** in `CLAUDE.md`.
+Cursor project instructions for this Jekyll site. Keep this file short and current. Put deep workflows in `.cursor/skills/`; put always-on or path-scoped constraints in `.cursor/rules/*.mdc`. When you hit a non-obvious trap, add one dated line under **Gotchas**.
 
-This file is the practical onboarding map for Cursor agents: stack, layout, content rules, booking config, and where deeper skills live. Prefer docs/scripts over changing `Gemfile`, `_config.yml`, or `.github/workflows/` — ask first per `CLAUDE.md`.
+Human build/deploy narrative: `README.md`.
 
 ## Stack
 
-- **Site:** Jekyll 4 static site (Minima theme with local `_sass` / `_layouts` / `_includes` overrides).
-- **Deploy:** Custom GitHub Actions workflow `.github/workflows/jekyll-gh-pages.yml` (Ruby 3.3, `JEKYLL_ENV=production`) → GitHub Pages.
-- **Domain:** `www.pettenuci.com` behind Cloudflare. Do not add a repository `CNAME`.
-- **Docs area:** Separate Jekyll build under `docs/` using `just-the-docs`, published at `/docs/`.
-- **Ruby:** Builds must use Ruby 3.3. Local system Ruby 2.6 is unreliable for this site.
+- Jekyll 4 + local Minima overrides; deploy via `.github/workflows/jekyll-gh-pages.yml` (Ruby 3.3, `JEKYLL_ENV=production`) → GitHub Pages
+- Domain `www.pettenuci.com` (Cloudflare-proxied). Do **not** add a repository `CNAME`
+- `docs/` is a separate `just-the-docs` build published at `/docs/`
+- Ruby **3.3** required (local 2.6 is unreliable). Prefer docs/scripts over changing `Gemfile`, `_config.yml`, or the workflow — ask first
 
-## Run and preview locally
-
-Preferred path (Docker Ruby 3.3). Build to in-repo `.build-check` — a second host-mounted temp dir can fail with `EACCES`:
+## Commands
 
 ```sh
-./scripts/check-site.sh
-# or manually:
-rm -rf .build-check
-docker run --rm --user "$(id -u):$(id -g)" \
-  -e HOME=/tmp -e BUNDLE_USER_HOME=/tmp/.bundle -e BUNDLE_PATH=/tmp/bundle \
-  -v "$PWD":/site -w /site ruby:3.3 \
-  sh -c 'bundle install && \
-         bundle exec jekyll build --destination .build-check && \
-         bundle exec jekyll build --source docs --destination .build-check/docs'
+./scripts/check-front-matter.sh   # YAML/Liquid sanity (no Docker)
+./scripts/check-site.sh           # Docker Ruby 3.3 → .build-check (main + docs)
+python3 -m http.server 8000 --directory .build-check   # static preview
 ```
 
-Static preview (rebuild after edits):
+Build to in-repo `.build-check` only (second host-mounted temp dirs can `EACCES`). Never commit `_site/`, `.build-check/`, `.jekyll-cache/`, `.sass-cache/`, `vendor/`, or `.DS_Store`.
 
-```sh
-python3 -m http.server 8000 --directory .build-check
-```
+Before claiming done: no Liquid/Sass errors; no generated artifacts staged; permalinks/nav resolve.
 
-Open `http://localhost:8000/` and `http://localhost:8000/docs/`. Remove `.build-check/` before committing.
-
-**Container gotchas** (also in `CLAUDE.md`):
-
-- Pass `--user "$(id -u):$(id -g)"` and set `HOME` / `BUNDLE_*` under `/tmp` so Bundler can write.
-- Keep the CSS cache-buster in `_includes/head.html` (`?v={{ site.time | date: "%Y%m%d%H%M" }}`).
-- Docs build may print Dart Sass deprecation warnings from `just-the-docs`; expected, not a failure.
-- Never commit `_site/`, `.jekyll-cache/`, `.sass-cache/`, `vendor/`, or `.build-check/`.
-
-Front-matter / YAML sanity without a full build:
-
-```sh
-./scripts/check-front-matter.sh
-```
-
-## Folder structure
+## Layout
 
 | Path | Purpose |
 | --- | --- |
-| `*.markdown` (root) | Top-level pages (`index`, `about`, `services`, `contact`, legal, redirects) |
-| `_services/` | Practice pages → `/services/:name/` |
-| `_projects/` | Case studies → `/case-studies/:name/` (collection name is still `projects`) |
-| `_posts/` | Insights → `/insights/` listing + post permalinks |
-| `_layouts/`, `_includes/` | Main-site Liquid overrides |
-| `_sass/minima.scss`, `_sass/minima/` | Design tokens and component styles |
-| `_data/` | Nav, process, resources, organizations, experience |
-| `docs/` | Free-resources Jekyll site (`just-the-docs`) |
-| `projects/` | Legacy `/projects/...` redirect stubs |
-| `_drafts/` | Legacy CV/experience prose — reuse, do not delete |
-| `.cursor/rules/` | Always-on / path-scoped Cursor rules |
-| `.cursor/skills/` | Deeper workflows (design system, case-study writing) |
-| `scripts/` | Local check helpers (no CI change) |
+| `*.markdown` (root) | Top-level pages |
+| `_services/` | Practices → `/services/:name/` |
+| `_projects/` | Case studies → `/case-studies/:name/` (collection still named `projects`) |
+| `_posts/` | Insights |
+| `_layouts/`, `_includes/`, `_sass/minima*` | Theme overrides (never edit the gem) |
+| `_data/` | Nav, process, resources, orgs, experience |
+| `docs/` | Free-resources Jekyll site |
+| `projects/` | Legacy `/projects/...` redirects |
+| `_drafts/` | Legacy CV/experience — reuse, do not delete |
+| `.cursor/rules/`, `.cursor/skills/`, `scripts/` | Cursor rules, skills, check helpers |
 
-Generated / do not edit by hand: `_site/`, `.jekyll-cache/`, `.sass-cache/`, theme gem files. `Gemfile.lock` is committed and regenerated deliberately in Ruby 3.3.
+## Editing patterns
 
-## Content conventions
+- Links: `{{ '/path/' | relative_url }}` — never hardcode the domain
+- Styles: `_sass/minima.scss` + `_sass/minima/*`; keep CSS cache-buster on `main.css` in `_includes/head.html`
+- Liquid: preserve `{%- ... -%}` whitespace control
+- Quote YAML front-matter values that contain `: `; no Liquid `{{ }}` in front matter
+- New top-level pages: lowercase hyphenated filenames; add to `_data/navigation.yml` only if they belong in main nav
+- `Gemfile.lock` is committed (Ruby 3.3 / Bundler 2.5.22); regenerate in the Ruby 3.3 container after dependency changes
 
-### Services (`_services/<slug>.md`)
+### Services — `_services/<slug>.md`
 
-Front matter: `name`, `slug`, `nav_order`, `short_description`, `symptom`, `capabilities`, `formats`, `deliverables`, `related`, `description`, `featured`. Quote values that contain `: `. Layout defaults to `service`. Homepage and `/services/` read `site.services` sorted by `nav_order`. Keep the three engagement formats: advisory retainer, scoped delivery project, embedded leadership. `related` holds other service slugs.
+`name`, `slug`, `nav_order`, `short_description`, `symptom`, `capabilities`, `formats`, `deliverables`, `related`, `description`, `featured`. Formats stay: advisory retainer, scoped delivery project, embedded leadership. Read via `site.services`.
 
-### Case studies (`_projects/<slug>.md`)
+### Case studies — `_projects/<slug>.md`
 
-Front matter: `name`, `description`, `client_context`, `challenge`, `approach`, `outcome`, `metrics`, `services`, `role`, `technologies`, `featured`. Layout: prefer `case-study` when available. Filename drives `/case-studies/<slug>/`. Cross-link practices via `services` slugs. **Always anonymize** — see Guardrails and skill `writing-anonymized-case-study`.
+`name`, `description`, `client_context`, `challenge`, `approach`, `outcome`, `metrics`, `services`, `role`, `technologies`, `featured`. Prefer `layout: case-study`. Load skill `writing-anonymized-case-study`.
 
-### Posts (`_posts/YYYY-MM-DD-slug.md`)
+### Posts — `_posts/YYYY-MM-DD-slug.md`
 
-Front matter: `layout: post`, `title`, `date`, `categories`, `tags`. Filename date must match `date`. Voice: first person, technically precise, conversational — DevOps/SRE peers.
+`layout: post`, `title`, `date`, `categories`, `tags`. Filename date must match `date`.
 
-### Voice and claims
-
-- Do not introduce employer names into career narrative pages (`about.markdown`, `experience.markdown`, founder copy) unless Henrique explicitly asks.
-- Do not silently rewrite or delete existing writing; ask first when a change alters stated experience or claims.
-- Internal links: `{{ '/path/' | relative_url }}` — never hardcode the domain or assume `baseurl`.
-
-## Booking settings (`_config.yml`)
-
-Primary conversion is a book-a-call CTA driven from site config (intended keys; may land via a sibling PR if not yet on `main`):
+## Booking (`_config.yml`)
 
 ```yaml
-booking_url: "https://cal.com/YOUR-HANDLE/intro"   # replace placeholder before publish
+booking_url: "https://cal.com/YOUR-HANDLE/intro"   # swap placeholder; templates already wired
 booking_cta_label: "Book a 30-min intro call"
-booking_offer: "Cloud Cost & Reliability Assessment"  # name the offer; never put a price
+booking_offer: "Cloud Cost & Reliability Assessment"  # name only — never a price
 ```
 
-Wire CTAs through `site.booking_url` / `site.booking_cta_label` / `site.booking_offer` (header, hero, `_includes/cta.html`, contact). Email and LinkedIn stay secondary. Until these keys exist on the active base branch, keep documenting them as intended and avoid inventing a second CTA pattern.
+Wire CTAs through `site.booking_*` (header, hero, `_includes/cta.html`, contact). Email/LinkedIn stay secondary.
 
-## Guardrails (non-negotiable)
+## Guardrails
 
-1. **Case studies stay anonymized** — no employer or client names, product fingerprints, or unique public URLs that identify the org. Prefer sector + constraint language ("regulated payments platform", "multi-account AWS estate").
-2. **No prices on the site** — no retainers, day rates, package fees, or "from $X". Name the offer; scope price on the call.
-3. **Book-a-call CTA stays primary** — do not demote booking in favor of email-only or generic "contact us" as the main action on marketing surfaces.
-4. Ask before changing dependencies, `_config.yml`, or the workflow; before deleting files; or before touching unrelated dirty work.
-5. Conventional Commits; no force-push / history rewrite on `main`.
+1. Case studies stay **anonymized** (no employer/client names or unique fingerprints)
+2. **No prices** on the site
+3. **Book-a-call** remains the primary CTA on marketing surfaces
+4. Do not invent employer names in about/founder/experience narratives; ask before altering stated experience or quantified claims
+5. Ask before changing deps / `_config.yml` / workflow; before deleting files; before touching unrelated dirty work
+6. Conventional Commits; no force-push or history rewrite on `main`
 
-## Skills to load
+## Skills
 
 | Skill | When |
 | --- | --- |
-| `.cursor/skills/web-design/SKILL.md` | Visual / layout / SCSS / page-composition work; review checklist before design PRs |
-| `.cursor/skills/writing-anonymized-case-study/SKILL.md` | Adding or editing case studies under `_projects/` |
+| `.cursor/skills/web-design` | Layout, SCSS, composition, a11y/responsive; design PR checklist |
+| `.cursor/skills/writing-anonymized-case-study` | Add/edit/review `_projects/` case studies |
 
-## Commits and verify
+## Commits
 
-- Conventional Commits: `<type>(optional scope): <imperative summary>` — subject lowercase, ~72 chars.
-- Before claiming done: no Liquid/Sass errors; no generated artifacts staged; permalinks and nav still resolve. Full details in `CLAUDE.md` and `README.md`.
+`<type>(optional scope): <imperative summary>` — lowercase subject, ~72 chars (`feat`, `fix`, `docs`, `chore`, `build`, `ci`, `refactor`, `test`).
+
+## Gotchas
+
+Add one line when you discover something non-obvious (date + reason).
+
+- 2026-11-28 — Build in Ruby 3.3 container; local Ruby 2.6 breaks Jekyll 4 / Sass `@use`
+- 2026-11-28 — Keep time-based CSS cache-buster; edge caching served stale CSS before `915a9e5`
+- 2026-11-28 — Custom Pages workflow ignores repo `CNAME`; Cloudflare proxy means origin HTTPS needs **Enforce HTTPS** if proxy is removed
+- 2026-11-28 — `Gemfile.lock` must stay in sync with Ruby 3.3 workflow after dependency changes
+- 2026-11-28 — Quote front-matter values containing `: ` or YAML fails
+- 2026-11-28 — Container builds to a second host-mounted temp dir can `EACCES`; use `.build-check`
+- 2026-11-28 — just-the-docs 0.12: overrides in `docs/_sass/custom/custom.scss`; `aux_links` are absolute; docs home permalink is `/` (not `/docs/`)
+- 2026-11-28 — Local `_includes/google-analytics.html` uses `gtag.js` (Minima’s gem include is legacy analytics.js)
+- 2026-11-28 — jekyll-seo-tag needs page/defaults `image` (absolute URL) for OG cards on docs
+- 2026-11-28 — Local `_layouts/default.html` adds skip link + `main#main-content`
+- 2026-11-30 — No Liquid in front matter; service copy lives in `_services/*.md` and is read via `site.services`
+- 2026-12-01 — Agent setup is Cursor-native (`AGENTS.md` + `.cursor/`); `CLAUDE.md` removed
+- 2026-12-02 — Booking CTA URL lives in `_config.yml` as `booking_url` (with `booking_cta_label` and `booking_offer`); swap the Cal.com / Google Calendar placeholder without touching templates
+- 2026-12-02 — Case studies must stay anonymized (no employer/client names, internal systems, exact account counts, or identifying links); mark quantified outcomes with `<!-- PENDING CLEARANCE: ... -->` until Henrique confirms

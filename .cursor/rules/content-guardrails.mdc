@@ -11,7 +11,7 @@ alwaysApply: true
 - Avoid unique product names, internal tool brands, and public URLs that fingerprint the org.
 - Prefer sector + constraint phrasing (fintech, regulated payments, multi-account AWS).
 - Slugs must stay generic (`finops-multi-account`, not a client codename).
-- Use skill `.cursor/skills/writing-anonymized-case-study` when adding or rewriting case studies.
+- Load skill `writing-anonymized-case-study` when adding or rewriting case studies.
 
 ## No prices
 
