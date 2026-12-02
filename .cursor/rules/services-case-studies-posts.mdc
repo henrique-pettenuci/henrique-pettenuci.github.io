@@ -1,0 +1,37 @@
+---
+description: Front matter and folder conventions for services, case studies, and insights posts
+globs:
+  - _services/**
+  - _projects/**
+  - _posts/**
+  - case-studies.markdown
+  - services.markdown
+  - insights.markdown
+alwaysApply: false
+---
+
+# Services, case studies, posts
+
+## Services — `_services/<slug>.md`
+
+Required-style fields: `name`, `slug`, `nav_order`, `short_description`, `symptom`, `capabilities`, `formats`, `deliverables`, `related`, `description`, `featured`.
+
+- Quote YAML values containing `: `.
+- Permalink: `/services/<slug>/` (collection `services`).
+- Engagement formats stay: advisory retainer, scoped delivery project, embedded leadership.
+- `related` = other service slugs. No Liquid in front matter.
+
+## Case studies — `_projects/<slug>.md`
+
+Fields: `name`, `description`, `client_context`, `challenge`, `approach`, `outcome`, `metrics`, `services`, `role`, `technologies`, `featured`.
+
+- Collection name is `projects`; public URLs are `/case-studies/<slug>/`.
+- Prefer `layout: case-study` when that layout exists.
+- Anonymize thoroughly; load `writing-anonymized-case-study` skill.
+- Mark uncleared quantified outcomes with an HTML comment `<!-- PENDING CLEARANCE: … -->` until Henrique confirms.
+
+## Posts — `_posts/YYYY-MM-DD-slug.md`
+
+- `layout: post`, `title`, `date`, `categories`, optional `tags`.
+- Filename date must match `date` field.
+- Listed from `/insights/`.

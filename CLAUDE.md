@@ -7,6 +7,7 @@ Canonical guide for AI agents working in this repo. Keep it short, keep it curre
 - Jekyll 4 static personal site, deployed to GitHub Pages by the custom workflow in `.github/workflows/jekyll-gh-pages.yml`; domain `www.pettenuci.com` sits behind Cloudflare.
 - Hand-maintained: page `*.markdown` files, `_posts/`, `_projects/`, `_layouts/`, `_includes/`, `_sass/minima.scss`, `_data/navigation.yml`, `_config.yml`, `Gemfile`.
 - Generated / do not edit by hand: `_site/`, `.jekyll-cache/`, `.sass-cache/`, theme gem files. `Gemfile.lock` is committed and regenerated deliberately (see below).
+- Cursor onboarding map: `AGENTS.md`. Always-on rules: `.cursor/rules/`. Deeper workflows: `.cursor/skills/` (web design, anonymized case studies). Local helpers: `scripts/check-site.sh`, `scripts/check-front-matter.sh`.
 
 ## Build and verify
 

@@ -1,0 +1,33 @@
+---
+description: Anonymity, no pricing, and book-a-call CTA primacy for consulting marketing pages
+alwaysApply: true
+---
+
+# Content guardrails
+
+## Case studies — anonymized only
+
+- Never publish employer or client names in `_projects/` case studies.
+- Avoid unique product names, internal tool brands, and public URLs that fingerprint the org.
+- Prefer sector + constraint phrasing (fintech, regulated payments, multi-account AWS).
+- Slugs must stay generic (`finops-multi-account`, not a client codename).
+- Use skill `.cursor/skills/writing-anonymized-case-study` when adding or rewriting case studies.
+
+## No prices
+
+- Do not put retainers, day rates, package fees, or "from $X" anywhere on the site.
+- Name offers (e.g. Cloud Cost & Reliability Assessment); price only on the call.
+
+## Primary CTA = book a call
+
+Config keys (intended; wire via Liquid when present on the branch):
+
+- `site.booking_url`
+- `site.booking_cta_label` (default sense: "Book a 30-min intro call")
+- `site.booking_offer` (offer name only — no price)
+
+Header, hero, shared `_includes/cta.html`, and contact must keep booking as the primary action. Email / LinkedIn are secondary.
+
+## Voice
+
+First person, technically precise, conversational — platform / SRE / FinOps peers in fintech and regulated environments. Do not invent employer names in about/founder/experience narratives. Ask before altering stated experience or quantified claims.
