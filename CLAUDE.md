@@ -77,3 +77,5 @@ Add one line here when you discover something non-obvious, with the date and the
 - 2026-11-28 — jekyll-seo-tag reads `image` from page data, not site config alone; the docs build needs a `defaults` image value (absolute URL) for OG/Twitter cards.
 - 2026-11-28 — Minima's default layout has no skip link; a local `_layouts/default.html` override adds one and gives `<main>` the `main-content` id.
 - 2026-11-30 — Jekyll parses YAML front matter before Liquid, so `{{ ... }}` in front matter breaks the build; keep service copy in `_services/*.md` front matter and read it anywhere via `site.services` (`site.data` cannot read page front matter).
+- 2026-12-02 — Booking CTA URL lives in `_config.yml` as `booking_url` (with `booking_cta_label` and `booking_offer`); swap the Cal.com / Google Calendar placeholder without touching templates.
+- 2026-12-02 — Case studies must stay anonymized (no employer/client names, internal systems, exact account counts, or identifying links); mark quantified outcomes with `<!-- PENDING CLEARANCE: ... -->` until Henrique confirms.

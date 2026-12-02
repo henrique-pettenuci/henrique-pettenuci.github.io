@@ -54,6 +54,14 @@
   }
 }
 
+.header-cta {
+  margin-left: 0.75rem;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.82rem;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
 // Homepage ----------------------------------------------------------------
 .hero {
   position: relative;
@@ -341,6 +349,17 @@
     max-width: 62ch;
     margin-bottom: 0;
   }
+}
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.contact-book-actions {
+  margin-top: $spacing-unit * 0.4;
 }
 
 // Reusable components for Phase 2 content ----------------------------------

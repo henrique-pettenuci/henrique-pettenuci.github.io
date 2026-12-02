@@ -5,7 +5,7 @@ permalink: /case-studies/
 description: Selected work in platform and cloud, reliability, delivery and cloud cost — written as problem, approach and outcome.
 ---
 
-<p class="page-intro">These are examples of work experience, not a list of current clients. Each one describes the situation, what was done, and what changed.</p>
+<p class="page-intro">These are anonymized examples of prior work, not a list of current clients. Each one describes the situation, what was done, and what changed — without naming employers or customers.</p>
 
 <section class="section-block" aria-labelledby="case-studies-index-title">
   <div class="section-header">

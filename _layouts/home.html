@@ -12,8 +12,8 @@ layout: default
       <span class="hero-line hero-line-accent">Powered by AI.</span>
     </h1>
     <div class="hero-actions">
-      <a class="button button-primary" href="#practices">Explore our practices</a>
-      <a class="button button-ghost" href="{{ '/contact/' | relative_url }}">Start a conversation</a>
+      <a class="button button-primary" href="{{ site.booking_url }}"{% if site.booking_url contains '://' %} rel="noopener noreferrer" target="_blank"{% endif %}>{{ site.booking_cta_label | default: "Book a 30-min intro call" }}</a>
+      <a class="button button-ghost" href="#practices">Explore our practices</a>
     </div>
   </section>
 
