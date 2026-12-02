@@ -1,0 +1,29 @@
+---
+description: Jekyll 4 / GitHub Pages stack, Docker Ruby 3.3 build, and repo safety
+alwaysApply: true
+---
+
+# Jekyll site — agent basics
+
+Project instructions: `AGENTS.md`. Skills: `.cursor/skills/`. Checks: `./scripts/check-front-matter.sh`, `./scripts/check-site.sh`.
+
+## Stack
+
+- Jekyll 4 + Minima overrides; deploy via `.github/workflows/jekyll-gh-pages.yml` (Ruby 3.3)
+- Domain `www.pettenuci.com` (Cloudflare); no repository `CNAME`
+- `docs/` is a separate `just-the-docs` build at `/docs/`
+
+## Local build
+
+Docker Ruby 3.3 → in-repo `.build-check` (not a second mounted temp dir). Preview: `python3 -m http.server 8000 --directory .build-check`. Never commit `_site/`, `.build-check/`, caches, or `vendor/`.
+
+## Editing
+
+- Links: `{{ '/path/' | relative_url }}`
+- Styles only in `_sass/minima*`; keep CSS cache-buster in `_includes/head.html`
+- Preserve Liquid `{%- ... -%}`; no Liquid in YAML front matter
+- Ask before changing `Gemfile`, `_config.yml`, or the workflow
+
+## Commits
+
+Conventional Commits; no force-push or history rewrite on `main`.
