@@ -10,4 +10,6 @@ permalink: /checklists/
 
 Short lists for reviews, migrations and incident follow-up.
 
-This section is being prepared. The first checklists will focus on safe delivery and reliability reviews.
+| Checklist | Use it when |
+| --- | --- |
+| [Assessment prep]({{ '/checklists/assessment-prep/' | relative_url }}) | You are gathering context before a Cloud Cost & Reliability Assessment conversation. |

@@ -10,4 +10,6 @@ permalink: /templates/
 
 Reusable documents to get a practice off the ground.
 
-This section is being prepared. Check back for templates covering delivery, reliability and platform work.
+| Template | Use it when |
+| --- | --- |
+| [SLO worksheet]({{ '/templates/slo-error-budget-worksheet/' | relative_url }}) | You need a shared definition of SLIs, an SLO target and an error-budget policy for one journey. |
