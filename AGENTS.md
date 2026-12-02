@@ -107,3 +107,5 @@ Add one line when you discover something non-obvious (date + reason).
 - 2026-12-01 — Agent setup is Cursor-native (`AGENTS.md` + `.cursor/`); `CLAUDE.md` removed
 - 2026-12-02 — Booking CTA URL lives in `_config.yml` as `booking_url` (with `booking_cta_label` and `booking_offer`); swap the Cal.com / Google Calendar placeholder without touching templates
 - 2026-12-02 — Case studies must stay anonymized (no employer/client names, internal systems, exact account counts, or identifying links); mark quantified outcomes with `<!-- PENDING CLEARANCE: ... -->` until Henrique confirms
+- 2026-12-02 — Homepage visual system is documented in `.cursor/skills/web-design/SKILL.md` (teal/ink tokens, Space Grotesk / Instrument Sans / JetBrains Mono). Redesigns should extend composition inside those tokens; do not invent a parallel palette or font stack.
+- 2026-12-02 — Full-bleed homepage hero uses `100vw` + `margin-left: calc(50% - 50vw)` inside `.wrapper`; keep `.page-content:has(.home) { padding-top: 0 }` so the hero meets the header.

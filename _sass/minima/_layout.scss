@@ -7,6 +7,10 @@
     padding: $spacing-unit * 1.15 0 $spacing-unit * 1.5;
     flex: 1;
   }
+
+  .page-content:has(.home) {
+    padding-top: 0;
+  }
   
   .page-heading {
     @include relative-font-size(2.2);
@@ -41,11 +45,6 @@
   .home {
     display: grid;
     gap: $spacing-unit * 1.5;
-  }
-
-  .hero {
-    border-bottom: 1px solid var(--border);
-    padding: $spacing-unit * 1.5 0 $spacing-unit * 1.75;
   }
 
   .hero-kicker {
@@ -323,10 +322,6 @@
   }
 
   @include media-query($on-palm) {
-    .hero {
-      padding: $spacing-unit 0;
-    }
-
     .hero-title {
       @include relative-font-size(2.25);
     }
