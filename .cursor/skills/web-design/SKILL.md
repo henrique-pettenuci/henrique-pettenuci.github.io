@@ -97,7 +97,7 @@ Reuse before inventing:
 | Class / pattern | Role |
 | --- | --- |
 | `.brand`, `.brand-mark`, `.brand-name`, `.brand-sub` | Header identity |
-| `.button`, `.button-primary`, `.button-ghost`, `.button-view` | Actions — primary = booking when booking is wired |
+| `.button`, `.button-primary`, `.button-ghost`, `.button-view` | Actions — primary = email (`mailto`) on marketing surfaces |
 | `.hero`, `.hero-title`, `.hero-actions` | Homepage lead |
 | `.section-label` / `.eyebrow` | Mono uppercase labels |
 | `.section-block`, `.cta-block` | Panel + end-of-page CTA |
@@ -106,7 +106,7 @@ Reuse before inventing:
 | `.skip-link`, `.visually-hidden` | A11y primitives |
 | `_includes/cta.html` | Shared conversion block |
 
-Primary CTA copy and href must follow `site.booking_*` when those keys exist; email/LinkedIn stay secondary. Never invent a competing “Buy now” or priced package button.
+Primary CTA is email: `mailto:{{ site.author.email }}` with `site.contact_cta_label` (default “Email me”). LinkedIn stays secondary. Never invent a competing “Buy now”, book-a-call, or priced package button.
 
 ## Accessibility
 
@@ -154,7 +154,7 @@ Run before claiming a visual/content-layout PR ready:
 
 - [ ] First viewport still passes the brand test without nav
 - [ ] One job per touched section; hero not overloaded
-- [ ] Primary CTA remains book-a-call (or contact path consistent with current base); no priced CTAs
+- [ ] Primary CTA remains email (`mailto` / `contact_cta_label`); LinkedIn secondary; no priced or book-a-call primary CTAs
 
 ### Design tokens
 

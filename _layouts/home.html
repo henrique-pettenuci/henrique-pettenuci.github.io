@@ -4,22 +4,51 @@ layout: default
 
 <div class="home">
   <section class="hero" aria-labelledby="hero-title">
-    <p class="hero-kicker">Technology consulting, powered by AI</p>
-    <h1 class="hero-title" id="hero-title">
-      <span class="hero-line">Reliable platforms.</span>
-      <span class="hero-line">Lower cloud spend.</span>
-      <span class="hero-line">Faster delivery.</span>
-      <span class="hero-line hero-line-accent">Powered by AI.</span>
-    </h1>
-    <div class="hero-actions">
-      <a class="button button-primary" href="{{ site.booking_url }}"{% if site.booking_url contains '://' %} rel="noopener noreferrer" target="_blank"{% endif %}>{{ site.booking_cta_label | default: "Book a 30-min intro call" }}</a>
-      <a class="button button-ghost" href="#practices">Explore our practices</a>
+    <div class="hero-atmosphere" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="hero-brand">
+          <img class="hero-brand-mark" src="{{ '/assets/img/monogram.svg' | relative_url }}" alt="" width="48" height="48">
+          <span class="hero-brand-text">Pettenuci</span>
+        </p>
+        <p class="hero-kicker">Technology consulting, powered by AI</p>
+        <h1 class="hero-title" id="hero-title">
+          <span class="hero-line">Reliable platforms.</span>
+          <span class="hero-line">Lower cloud spend.</span>
+          <span class="hero-line">Faster delivery.</span>
+          <span class="hero-line hero-line-accent">Powered by AI.</span>
+        </h1>
+        <p class="hero-support">Hands-on platform, SRE and FinOps work for fintech and regulated teams — led by a practitioner, not a slide deck.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="mailto:{{ site.author.email }}">{{ site.contact_cta_label | default: "Email me" }}</a>
+          <a class="button button-ghost" href="#practices">Explore our practices</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <figure class="hero-founder">
+          <img
+            src="{{ '/assets/img/about.jpg' | relative_url }}"
+            alt="Henrique Pettenuci, founder of Pettenuci Consulting"
+            width="602"
+            height="698"
+            decoding="async"
+            fetchpriority="high">
+          <figcaption>
+            <span class="hero-founder-name">Henrique Pettenuci</span>
+            <span class="hero-founder-role">Founder · Platform / SRE / FinOps</span>
+          </figcaption>
+        </figure>
+      </div>
     </div>
+  </section>
+
+  <section class="home-section signal-section" aria-label="Illustrative reliability and spend signals">
+    {%- include ops-panel.html -%}
   </section>
 
   {{ content }}
 
-  <section class="section-block" id="practices" aria-labelledby="practices-title">
+  <section class="home-section" id="practices" aria-labelledby="practices-title">
     <div class="section-header">
       <div>
         <span class="section-label">01 / Practices</span>
@@ -40,7 +69,7 @@ layout: default
     </div>
   </section>
 
-  <section class="section-block" aria-labelledby="process-title">
+  <section class="home-section" aria-labelledby="process-title">
     <div class="section-header">
       <div>
         <span class="section-label">02 / How we work</span>
@@ -69,7 +98,7 @@ layout: default
     </div>
   </section>
 
-  <section class="section-block" aria-labelledby="case-studies-title">
+  <section class="home-section" aria-labelledby="case-studies-title">
     <div class="section-header">
       <div>
         <span class="section-label">03 / Proof</span>
@@ -85,7 +114,7 @@ layout: default
     </div>
   </section>
 
-  <section class="section-block" aria-labelledby="resources-title">
+  <section class="home-section" aria-labelledby="resources-title">
     <div class="section-header">
       <div>
         <span class="section-label">04 / Free resources</span>
@@ -117,7 +146,7 @@ layout: default
   </section>
 
   {%- if site.posts.size > 0 -%}
-    <section class="section-block" aria-labelledby="insights-title">
+    <section class="home-section" aria-labelledby="insights-title">
       <div class="section-header">
         <div>
           <span class="section-label">05 / Insights</span>

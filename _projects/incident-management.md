@@ -22,4 +22,3 @@ technologies:
 featured: false
 ---
 
-<!-- PENDING CLEARANCE: confirm qualitative claim "reduced licensing costs" is cleared to publish. -->

@@ -1,0 +1,40 @@
+{%- comment -%}
+  Illustrative ops motif for the homepage — abstract SLO / spend signals only.
+  No client names, employer names, or prices.
+{%- endcomment -%}
+<aside class="ops-panel" aria-hidden="true">
+  <div class="ops-panel-chrome">
+    <span class="ops-dot"></span>
+    <span class="ops-dot"></span>
+    <span class="ops-dot"></span>
+    <span class="ops-panel-title">signal.deck</span>
+  </div>
+  <div class="ops-charts">
+    <div class="ops-chart">
+      <span class="ops-chart-label">Error budget</span>
+      <div class="ops-bars" role="presentation">
+        <span style="--h: 42%"></span>
+        <span style="--h: 55%"></span>
+        <span style="--h: 48%"></span>
+        <span style="--h: 70%"></span>
+        <span style="--h: 63%"></span>
+        <span style="--h: 78%"></span>
+        <span class="is-signal" style="--h: 86%"></span>
+      </div>
+    </div>
+    <div class="ops-chart">
+      <span class="ops-chart-label">Cloud spend</span>
+      <div class="ops-bars ops-bars-spend" role="presentation">
+        <span style="--h: 88%"></span>
+        <span style="--h: 82%"></span>
+        <span style="--h: 74%"></span>
+        <span style="--h: 69%"></span>
+        <span style="--h: 61%"></span>
+        <span style="--h: 58%"></span>
+        <span class="is-signal" style="--h: 52%"></span>
+      </div>
+    </div>
+  </div>
+  <pre class="ops-terminal"><code><span class="ops-prompt">$</span> sli check --window 28d
+<span class="ops-ok">ok</span> availability · latency · spend signal</code></pre>
+</aside>
