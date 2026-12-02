@@ -36,6 +36,7 @@
           {%- endif -%}
           <a class="page-link" href="{{ nav_url | relative_url }}"{% if is_current %} aria-current="page"{% endif %}>{{ item.title | escape }}</a>
         {%- endfor -%}
+        <a class="button button-primary header-cta" href="{{ site.booking_url }}"{% if site.booking_url contains '://' %} rel="noopener noreferrer" target="_blank"{% endif %}>{{ site.booking_cta_label | default: "Book a 30-min intro call" }}</a>
       </div>
     </nav>
   </div>

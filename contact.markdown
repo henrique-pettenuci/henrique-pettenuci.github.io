@@ -2,21 +2,24 @@
 layout: page
 title: Contact
 permalink: /contact/
-description: Tell us the situation — cloud cost, reliability, delivery bottleneck or incident process — and work out scope and fit together.
+description: Book a 30-min intro call to scope a Cloud Cost & Reliability Assessment, or reach out by email or LinkedIn.
 ---
 
-<p class="page-intro">Tell us the situation — cloud cost, reliability, delivery bottleneck, incident process. We'll work out scope and fit together.</p>
+<p class="page-intro">Book a 30-min intro call to scope a fixed-price {{ site.booking_offer | default: "Cloud Cost & Reliability Assessment" }}, or tell us the situation by email or LinkedIn.</p>
 
-<section class="section-block" aria-labelledby="contact-scenario-title">
-  <span class="section-label">01 / First conversation</span>
-  <h2 class="section-title" id="contact-scenario-title">Start with the scenario</h2>
-  <p>A first conversation is a chance to describe what is happening, what you need to change and what constraints you are working within. It is not a committed engagement. From there we can agree whether an advisory retainer, a scoped delivery project or embedded leadership fits.</p>
+<section class="section-block" aria-labelledby="contact-book-title">
+  <span class="section-label">01 / Book a call</span>
+  <h2 class="section-title" id="contact-book-title">Start with a 30-min intro</h2>
+  <p>A short call is enough to describe what is happening, what you need to change and what constraints you are working within. From there we can agree whether an assessment, advisory retainer, scoped delivery project or embedded leadership fits.</p>
   <p class="service-boundary">No 24×7 coverage or guaranteed response time is presumed; scope and SLAs are agreed up front.</p>
+  <p class="hero-actions contact-book-actions">
+    <a class="button button-primary" href="{{ site.booking_url }}"{% if site.booking_url contains '://' %} rel="noopener noreferrer" target="_blank"{% endif %}>{{ site.booking_cta_label | default: "Book a 30-min intro call" }}</a>
+  </p>
 </section>
 
 <section class="section-block" aria-labelledby="contact-channels-title">
-  <span class="section-label">02 / Channels</span>
-  <h2 class="section-title" id="contact-channels-title">Reach us</h2>
+  <span class="section-label">02 / Other channels</span>
+  <h2 class="section-title" id="contact-channels-title">Email and LinkedIn</h2>
   <ul class="footer-channels contact-channels">
     <li>Email — <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></li>
     <li>LinkedIn — <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}">hpettenuci</a></li>
