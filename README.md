@@ -32,13 +32,33 @@ Open `http://localhost:8000/` for the main site and `http://localhost:8000/docs/
 
 ## Publishing
 
-Publishing happens only through `.github/workflows/jekyll-gh-pages.yml`:
+Production still publishes only through `.github/workflows/jekyll-gh-pages.yml`:
 
 - A push to `main`, or a manual `workflow_dispatch` run, triggers the workflow on `ubuntu-latest`.
 - With `JEKYLL_ENV=production`, it runs `bundle exec jekyll build --destination ./_site`, then `bundle exec jekyll build --source docs --destination ./_site/docs`.
 - The combined `./_site` artifact is uploaded with `actions/upload-pages-artifact@v3` and deployed by `actions/deploy-pages@v4`.
 
 Do not deploy by copying files manually or by adding a repository `CNAME`. The custom domain `www.pettenuci.com` is configured in GitHub Pages: the default `henrique-pettenuci.github.io` domain 301-redirects to it, and the apex redirects to `www`. DNS is Cloudflare-proxied in front of Pages, so HTTPS works at the edge; direct GitHub origin currently serves the `*.github.io` certificate, so enable **Enforce HTTPS** in Pages settings if the Cloudflare proxy is ever removed. With a custom Actions deployment, a repository `CNAME` file is ignored and not required. Re-verify the domain at the final deployment smoke test.
+
+### Cloudflare Pages (disabled)
+
+`.github/workflows/cloudflare-pages.yml` builds the same combined `./_site` (Ruby 3.3, main site then `docs/` into `./_site/docs`) and uploads it with Wrangler direct upload. It is **disabled for automatic deploys**: the only trigger is `workflow_dispatch`, so a push to `main` cannot run it. GitHub Pages stays the live deploy. Leave DNS, the GitHub Pages workflow, and repository visibility unchanged until an explicit cutover.
+
+Required before a manual run can succeed (do not commit real values):
+
+| Name | Where | Purpose |
+| --- | --- | --- |
+| `CLOUDFLARE_API_TOKEN` | repository secret | API token with **Account → Cloudflare Pages → Edit** |
+| `CLOUDFLARE_ACCOUNT_ID` | repository secret | Cloudflare account ID |
+| `YOUR_PAGES_PROJECT` | placeholder in the workflow `env` | Replace with the Pages project name |
+
+Create the Pages project as **Direct Upload** (not Git integration) with production branch `main`. `--branch=main` must match that production branch, or Wrangler records a preview and the production alias stays unchanged.
+
+To enable later, after secrets, the real project name, and a successful `*.pages.dev` smoke test:
+
+1. Replace `YOUR_PAGES_PROJECT` in `.github/workflows/cloudflare-pages.yml`.
+2. Add a `push` trigger for `main` next to `workflow_dispatch` (same shape as the Pages workflow).
+3. Keep `.github/workflows/jekyll-gh-pages.yml` as the live deploy until DNS is switched in a separate change. Do not merge a DNS or Pages-disable step into the enablement of this workflow.
 
 ## Where to add content
 
