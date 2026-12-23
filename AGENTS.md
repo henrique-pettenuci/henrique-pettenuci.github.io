@@ -6,7 +6,8 @@ Human build/deploy narrative: `README.md`.
 
 ## Stack
 
-- Jekyll 4 + local Minima overrides; deploy via `.github/workflows/jekyll-gh-pages.yml` (Ruby 3.3, `JEKYLL_ENV=production`) → GitHub Pages
+- Jekyll 4 + local Minima overrides; **live** deploy via `.github/workflows/jekyll-gh-pages.yml` (Ruby 3.3, `JEKYLL_ENV=production`) → GitHub Pages
+- `.github/workflows/cloudflare-pages.yml` is the same Jekyll build plus Wrangler Pages direct upload; **disabled** (`workflow_dispatch` only). Do not add a `push` trigger or change DNS unless asked. Enablement steps: `README.md`
 - Domain `www.pettenuci.com` (Cloudflare-proxied). Do **not** add a repository `CNAME`
 - `docs/` is a separate `just-the-docs` build published at `/docs/`
 - Ruby **3.3** required (local 2.6 is unreliable). Prefer docs/scripts over changing `Gemfile`, `_config.yml`, or the workflow — ask first
@@ -107,3 +108,4 @@ Add one line when you discover something non-obvious (date + reason).
 - 2026-12-02 — Case studies must stay anonymized (no employer/client names, internal systems, exact account counts, or identifying links). Cleared outcome claims may publish; do not leave `PENDING CLEARANCE` comments in shipped pages.
 - 2026-12-02 — Homepage visual system is documented in `.cursor/skills/web-design/SKILL.md` (teal/ink tokens, Space Grotesk / Instrument Sans / JetBrains Mono). Redesigns should extend composition inside those tokens; do not invent a parallel palette or font stack.
 - 2026-12-02 — Full-bleed homepage hero uses `100vw` + `margin-left: calc(50% - 50vw)` inside `.wrapper`; keep `.page-content:has(.home) { padding-top: 0 }` so the hero meets the header.
+- 2026-12-22 — Cloudflare Pages `wrangler pages deploy --branch` is production only when it matches the project's production branch; a mismatch still succeeds as a preview.

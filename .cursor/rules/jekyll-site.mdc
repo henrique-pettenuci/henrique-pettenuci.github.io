@@ -9,7 +9,7 @@ Project instructions: `AGENTS.md`. Skills: `.cursor/skills/`. Checks: `./scripts
 
 ## Stack
 
-- Jekyll 4 + Minima overrides; deploy via `.github/workflows/jekyll-gh-pages.yml` (Ruby 3.3)
+- Jekyll 4 + Minima overrides; live deploy via `.github/workflows/jekyll-gh-pages.yml` (Ruby 3.3). Cloudflare Pages workflow is dispatch-only until asked to enable it
 - Domain `www.pettenuci.com` (Cloudflare); no repository `CNAME`
 - `docs/` is a separate `just-the-docs` build at `/docs/`
 
